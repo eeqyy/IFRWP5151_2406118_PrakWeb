@@ -5,9 +5,10 @@ import bcrypt from "bcryptjs"
 import { redirect } from "next/dist/client/components/navigation"
 import { cookies } from "next/dist/server/request/cookies"
 
-export async function registerAction(prevState: {error?: string} | undefined, formData: FormData) {
+export async function registerAction(prevState: {error: string} | null, formData: FormData) {
     const name = formData.get("name") as string
     const email = formData.get("email") as string
+    const nim = formData.get("nim") as string
     const password = formData.get("password") as string
 
     if (!name || !email || !password) {
@@ -40,6 +41,7 @@ export async function registerAction(prevState: {error?: string} | undefined, fo
         data: {
             name,
             email,
+            nim: nim || undefined,
             password: hashedPassword
         }
     })
@@ -48,7 +50,7 @@ export async function registerAction(prevState: {error?: string} | undefined, fo
 }
 
 
-export async function loginAction(prevState: {error?: string} | undefined, formData: FormData) {
+export async function loginAction(prevState: {error: string} | null, formData: FormData) {
     const email = formData.get("email") as string
     const password = formData.get("password") as string
 
@@ -83,13 +85,14 @@ export async function loginAction(prevState: {error?: string} | undefined, formD
     const sessionPayload = JSON.stringify({
         id: user.id,
         name: user.name,
+        nim: user.nim,
         email: user.email,
         role: user.role,
         loginAt: new Date().toISOString()
     })
 
     const cookieStore = await cookies()
-    cookieStore.set("prak_session", sessionPayload, {
+    cookieStore.set("praktikum_session", sessionPayload, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
@@ -104,6 +107,6 @@ export async function loginAction(prevState: {error?: string} | undefined, formD
 
 export async function logoutAction() {
     const cookieStore = await cookies()
-    cookieStore.delete("prak_session")
+    cookieStore.delete("praktikum_session")
     redirect("/login")
 }

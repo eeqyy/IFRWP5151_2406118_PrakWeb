@@ -4,22 +4,53 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Modul 6 - User Directory App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="editorial.css" />
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="container">
-<h2>Daftar Pengguna (API Fetching)</h2>
-<p class="subtitle">Praktikum Asynchronous JavaScript & Fetch API</p>
-<!-- Tombol Aksi -->
-<div class="actions-bar">
-<button id="btnFetch" class="btn-primary">Muat Data Pengguna</button>
-</div>
-<!-- Indikator Status (Loading & Pesan Error) -->
-<div id="statusMessage" class="status-msg">Klik tombol di atas untuk memuat
-data pengguna.</div>
-<!-- Kontainer Kartu Pengguna -->
-<div id="userList" class="user-grid"></div>
-</div>
-<script src="script.js"></script>
+  <div class="editorial-shell">
+    <div class="left-anchor">
+      <div class="emblem">K
+        <svg width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute;right:-1px;bottom:-1px;"><path stroke-linecap="round" stroke-linejoin="round" d="M5 2l5 5m0 0l-5 5m5-5L1 7"/></svg>
+      </div>
+    </div>
+    <div class="nav-desktop">
+      <div id="editorialNavWrapper" class="nav-wrapper"></div>
+    </div>
+    <div class="right-anchor">
+      <a href="#" class="get-in-touch">GET IN TOUCH</a>
+      <a href="#" class="brand-logo">Kiss</a>
+    </div>
+    <div class="nav-mobile">
+      <a href="#" class="brand-logo" style="font-size:1.5rem;">Kiss</a>
+      <a href="#" class="get-in-touch" style="text-decoration:none;">GET IN TOUCH</a>
+    </div>
+    <div class="content-area">
+      <header>
+        <h1 class="editorial-h1">Daftar Pengguna</h1>
+        <p class="editorial-p" style="font-size:0.875rem;opacity:0.7;margin-top:0.5rem;">Praktikum Asynchronous JavaScript &amp; Fetch API</p>
+      </header>
+      <div class="container">
+        <div class="actions-bar">
+        <button id="btnFetch" class="btn-primary">Muat Data Pengguna</button>
+        </div>
+        <div id="statusMessage" class="status-msg">Klik tombol di atas untuk memuat
+        data pengguna.</div>
+        <div id="userList" class="user-grid"></div>
+      </div>
+    </div>
+    <div id="editorialCookieBar" class="cookie-bar">
+      <p>We use cookies to understand how you use our site.</p>
+      <div class="cookie-actions">
+        <button id="editorialAcceptCookies" class="cookie-btn accept">ACCEPT</button>
+        <button class="cookie-btn customise">CUSTOMISE</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+  <script src="editorial.js" defer></script>
 </body>
 </html>

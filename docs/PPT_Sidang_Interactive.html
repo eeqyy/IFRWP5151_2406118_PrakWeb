@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sidang itu apa sih? – Panduan Sidang Pemilihan Ketua Angkatan 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--amber:#FCA311;--platinum:#E5E5E5;--white:#FFFFFF;--black:#000000}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'Space Grotesk',sans-serif;background:var(--white);color:var(--black);overflow:hidden}
+.deck{position:relative;width:100vw;height:100vh}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:6vh 7vw;opacity:0;transform:translateY(24px);transition:opacity .5s,transform .5s;pointer-events:none}
+.slide.active{opacity:1;transform:none;pointer-events:auto}
+.slide.light{background:var(--white);color:var(--black)}
+.slide.navy{background:var(--navy);color:var(--white)}
+h1{font-size:clamp(2.2rem,5.5vw,4.2rem);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:clamp(1rem,2vw,1.4rem);font-weight:600;color:var(--amber);margin-top:.6rem;letter-spacing:.04em;text-transform:uppercase}
+.card{background:var(--platinum);border:1px solid #d4d4d4;border-radius:4px;padding:1.4rem;transition:transform .25s}
+.card:hover{transform:translateY(-4px)}
+.card .num{font-size:2rem;font-weight:700;color:var(--amber)}
+.card .title{font-weight:700;margin:.3rem 0;color:var(--navy)}
+.card .desc{font-size:.95rem;line-height:1.4}
+.grid{display:grid;gap:1.2rem;width:100%;max-width:1180px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;width:100%;max-width:1180px;align-items:center}
+.split .right{background:var(--navy);color:var(--white);padding:2rem;border-radius:4px;border-left:6px solid var(--amber)}
+.split .right p{font-size:1.3rem;font-weight:600}
+.bullet{list-style:none;display:grid;gap:.9rem;width:100%;max-width:900px}
+.bullet li{background:var(--platinum);padding:1rem 1.4rem;border-left:4px solid var(--amber);font-size:1.05rem}
+.timeline{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;width:100%;max-width:1180px}
+.step{background:var(--platinum);border-radius:4px;padding:1rem 1.2rem;min-width:130px;text-align:center;border-top:4px solid var(--amber)}
+.step .n{font-size:1.8rem;font-weight:700;color:var(--amber)}
+.kw{display:inline-block;background:var(--amber);color:var(--black);border-radius:2px;padding:.35rem .9rem;margin:.2rem;font-size:.9rem;font-weight:600}
+.nav{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;z-index:10}
+.nav button{background:var(--navy);color:var(--white);border:none;border-radius:2px;padding:.6rem 1.4rem;cursor:pointer;font-family:inherit;font-weight:600}
+.nav button:hover{background:var(--amber);color:var(--black)}
+.progress{position:fixed;top:0;left:0;height:5px;background:var(--amber);transition:width .4s;z-index:10}
+.counter{position:fixed;top:16px;right:20px;color:var(--muted, #666);font-size:.9rem;font-weight:600}
+.slide.navy .counter{color:var(--platinum)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:760px){.g2,.g3,.g4{grid-template-columns:1fr}.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="deck" id="deck">
+
+<section class="slide navy active">
+  <h1>Sidang itu apa sih?</h1>
+  <h2>Panduan Sidang Pemilihan Ketua Angkatan 2026 – Teknik Informatika Institut Teknologi Garut</h2>
+</section>
+
+<section class="slide light">
+  <h1>Apa itu persidangan?</h1>
+  <div class="grid g3">
+    <div class="card"><div class="num">1</div><div class="title">Forum</div><div class="desc">Forum musyawarah seluruh peserta Masa Bimbingan 2026.</div></div>
+    <div class="card"><div class="num">2</div><div class="title">Keputusan</div><div class="desc">Tempat mengambil keputusan bersama — memilih Ketua Angkatan.</div></div>
+    <div class="card"><div class="num">3</div><div class="title">Aturan</div><div class="desc">Berjalan dengan tata tertib, dipimpin presidium sidang.</div></div>
+  </div>
+</section>
+
+<section class="slide light">
+  <h1>Buat apa persidangan?</h1>
+  <div class="split">
+    <ul class="bullet">
+      <li>Mengesahkan agenda, tata tertib, mekanisme pemilihan, dan kriteria calon</li>
+      <li>Memilih presidium sidang tetap</li>
+      <li>Memilih dan menetapkan Ketua Angkatan 2026</li>
+    </ul>
+    <div class="right"><p>Intinya: Keputusan diambil bersama, tertib, dan adil.</p></div>
+  </div>
+</section>
+
+<section class="slide light">
+  <h1>Siapa saja yang terlibat?</h1>
+  <div class="grid g2">
+    <div class="card"><div class="title">Peserta penuh</div><div class="desc">Seluruh peserta Mabim. Punya hak bicara, hak suara, dan hak dipilih.</div></div>
+    <div class="card"><div class="title">Peserta peninjau</div><div class="desc">Panitia, pendamping, undangan. Bicara hanya jika diizinkan.</div></div>
+    <div class="card"><div class="title">Presidium sidang</div><div class="desc">Memimpin dan menjaga ketertiban. Bersikap netral.</div></div>
+    <div class="card"><div class="title">Komisi Disiplin</div><div class="desc">Menerima pendaftaran, verifikasi calon, dan menghitung suara.</div></div>
+  </div>
+</section>
+
+<section class="slide light">
+  <h1>Bagaimana alurnya?</h1>
+  <div class="timeline">
+    <div class="step"><div class="n">I</div>Pembukaan</div>
+    <div class="step"><div class="n">II</div>Pleno I</div>
+    <div class="step"><div class="n">III</div>Pleno II</div>
+    <div class="step"><div class="n">IV</div>Pleno III</div>
+    <div class="step"><div class="n">V</div>Penutupan</div>
+  </div>
+  <ul class="bullet" style="margin-top:1.6rem">
+    <li><b>Pleno I:</b> pengesahan agenda acara &amp; pemilihan presidium sidang tetap</li>
+    <li><b>Pleno II:</b> pengesahan tata tertib, mekanisme pemilihan, &amp; kriteria calon</li>
+    <li><b>Pleno III:</b> pendaftaran &amp; verifikasi calon, visi misi &amp; tanya jawab, pemilihan ketua, pengesahan ketua terpilih</li>
+  </ul>
+</section>
+
+<section class="slide light">
+  <h1>Cara berbicara &amp; interupsi</h1>
+  <div class="grid g2">
+    <div class="card"><div class="num">2'</div><div class="title">Bicara</div><div class="desc">Angkat tangan, tunggu dipersilakan, sebut nama.</div></div>
+    <div class="card"><div class="num">1'</div><div class="title">Interupsi</div><div class="desc">Sebut jenisnya dulu.</div></div>
+  </div>
+  <div style="margin-top:1.4rem;display:flex;flex-wrap:wrap;justify-content:center">
+    <span class="kw">Point of Order</span><span class="kw">Point of Information</span><span class="kw">Point of Clarification</span><span class="kw">Point of Inquiry</span><span class="kw">Hak Jawab</span>
+  </div>
+  <p style="margin-top:1rem;color:var(--navy);font-weight:600">Point of Order didahulukan.</p>
+</section>
+
+<section class="slide light">
+  <h1>Cara keputusan diambil</h1>
+  <div class="grid g3">
+    <div class="card"><div class="num">1</div><div class="title">Mufakat</div><div class="desc">Musyawarah mufakat diutamakan.</div></div>
+    <div class="card"><div class="num">2</div><div class="title">Voting</div><div class="desc">Jika tidak mufakat — menang bila &gt; ½ suara sah.</div></div>
+    <div class="card"><div class="num">3</div><div class="title">Kuorum</div><div class="desc">Sidang sah jika &gt; ½ peserta penuh hadir.</div></div>
+  </div>
+</section>
+
+<section class="slide light">
+  <h1>Alur pemilihan ketua</h1>
+  <div class="timeline">
+    <div class="step"><div class="n">1</div>Daftar</div>
+    <div class="step"><div class="n">2</div>Verifikasi</div>
+    <div class="step"><div class="n">3</div>Visi Misi</div>
+    <div class="step"><div class="n">4</div>Voting</div>
+    <div class="step"><div class="n">5</div>Hitung</div>
+    <div class="step"><div class="n">6</div>Terpilih</div>
+  </div>
+  <p style="margin-top:1.6rem;color:#444">Belum ada yang &gt; ½? Putaran kedua antara dua suara terbanyak.</p>
+</section>
+
+<section class="slide light">
+  <h1>Kriteria calon ketua</h1>
+  <div class="grid g2">
+    <div class="card"><div class="title">Administratif</div><div class="desc">Terdaftar peserta Mabim &amp; hadir · surat bersedia dicalonkan · tidak kena sanksi · bukan presidium/Komisi Disiplin</div></div>
+    <div class="card"><div class="title">Sikap &amp; kemampuan</div><div class="desc">Teladan · komunikatif · bertanggung jawab · mau bekerja sama &amp; menerima masukan · visi misi realistis</div></div>
+  </div>
+</section>
+
+<section class="slide navy">
+  <h1>Ada pertanyaan?</h1>
+  <ul class="bullet" style="margin-top:1.5rem">
+    <li>Sidang = forum bersama</li>
+    <li>Tujuan = keputusan sah dan adil</li>
+    <li>Jalan = tertib sesuai tata tertib</li>
+  </ul>
+</section>
+
+</div>
+<div class="nav">
+  <button onclick="prev()">◀ Prev</button>
+  <button onclick="next()">Next ▶</button>
+</div>
+<script>
+const slides=document.querySelectorAll('.slide');let i=0;
+function show(n){slides[i].classList.remove('active');i=(n+slides.length)%slides.length;slides[i].classList.add('active');document.getElementById('progress').style.width=((i+1)/slides.length*100)+'%';document.getElementById('counter').textContent=(i+1)+' / '+slides.length;}
+function next(){show(i+1)}function prev(){show(i-1)}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')next();if(e.key==='ArrowLeft')prev();});
+show(0);
+</script>
+</body>
+</html>
+PY
